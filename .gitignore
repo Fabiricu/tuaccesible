@@ -1,0 +1,35 @@
+# =========================================================================
+# Exclusiones Globales del Monorrepositorio - TuAccesible (UTN FRC)
+# =========================================================================
+
+# 1. Dependencias (recursivo para raíz, frontend/ y backend/)
+**/node_modules/
+
+# 2. Carpetas de Compilación y Distribución
+**/dist/
+**/build/
+
+# 3. Variables de entorno y credenciales sensibles (¡CRÍTICO!)
+# Valores propios de cada computadora. Otro puerto del backend va en
+# .env.development.local, que solo lee npm run dev: .env.local también lo
+# leería la compilación (ver scripts/backend-seguro.js).
+**/.env
+**/.env.local
+**/.env.development
+**/.env.development.local
+**/.env.*.local
+
+# Permitir subir plantillas de ejemplo si existieran
+!**/.env.example
+
+# 4. Logs, Reportes y Archivos del Sistema
+*.log
+**/logs/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Evitar subir reportes de accesibilidad generados
+**/storage/reports/*.pdf
+
