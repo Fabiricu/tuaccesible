@@ -1,0 +1,380 @@
+/* =========================================================================
+   tuaccesible.com — hoja de estilos global
+
+   SISTEMA DE COLOR
+   Paleta de dos familias sobre neutros frios:
+     - Marca (azul petroleo): jerarquia, enlaces, botones.
+     - Acento (terracota): subrayados y marcas decorativas. NUNCA texto:
+       en modo claro llega a 6.19:1, que cumple AA pero no el AAA del sitio.
+   Cada par color/fondo que se usa aqui esta verificado contra WCAG 2.x.
+   El verificador vive en tools/verificar-contraste.js y lee ESTE archivo,
+   asi que si alguien cambia un hex, el chequeo se entera.
+   ========================================================================= */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #FFFFFF;
+  --surface: #F1F5F6;
+  --text: #10181B;
+  --text-muted: #455055;
+  --border: #D4DDE0;
+  --ink: #0A1013;
+  --brand: #0B4A57;
+  --brand-strong: #08333D;
+  --accent: #A2450A;
+  --focus: #0A1013;
+  /* Banda de cierre (Banda.jsx): petroleo en los dos modos. En oscuro no
+     usa --brand-strong, que ahi es celeste: un bloque claro de ese tamano
+     encandila sobre la pagina oscura. */
+  --banda: #08333D;
+  --sobre-banda: #FFFFFF;
+  /* Texto sobre un relleno de --brand-strong (boton primario, "Volver
+     arriba", la seleccion de texto): blanco en claro, casi negro en oscuro,
+     donde la marca es celeste. */
+  --sobre-marca: #FFFFFF;
+
+  /* Las dos fuentes se alojan en el sitio (ver sitio.css). Detras van las
+     del sistema, que se ven mientras baja el archivo o si no llega. */
+  --font-display: "Jost Variable", "Century Gothic", "Avenir Next", Futura, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* ESCALA TIPOGRAFICA
+     El texto corrido va en 1.125rem (18 px con la configuracion por
+     defecto) y la escala sube con razon 1.2. Siempre en rem y sin unidades
+     de viewport (vw): asi todo crece con el zoom y con el tamano de letra
+     que elija cada persona en su navegador (WCAG 1.4.4). Las pantallas
+     anchas suben un escalon los titulos grandes con una media query, mas
+     abajo.
+     --step--1 es el texto chico (pie, avisos, el boton de idioma) y es el
+     piso: 16 px. Nada del sitio se escribe mas chico que esto. */
+  --step--1: 1rem;
+  --step-0: 1.125rem;
+  --step-1: 1.35rem;
+  --step-2: 1.62rem;
+  --step-3: 1.944rem;
+  --step-4: 2.333rem;
+  /* Solo para el titulo de la portada en pantalla ancha. */
+  --step-5: 2.8rem;
+}
+
+/* PREFERENCIAS DE VISUALIZACION
+   Las paletas salen de lo que pide el sistema operativo y, encima, de lo
+   que cada persona elige en /preferencias/. Esa pagina guarda la eleccion
+   en el navegador y public/js/visualizacion.js la pone como atributos de
+   <html> antes de dibujar la pagina:
+     data-tema="claro" | "oscuro"      fuerza el tema
+     data-contraste="mas"              fuerza la version de mas contraste
+     data-texto="grande" | "muy-grande" agranda toda la escala
+     data-grises="si"                  pasa la pagina a escala de grises
+   Sin atributo manda el sistema, como siempre. Sin JavaScript tambien.
+
+   Por eso cada paleta aparece dos veces o cuatro: una vez para el sistema
+   y otra para el atributo. Las copias tienen que ser identicas; si no,
+   tools/verificar-contraste.js corta el despliegue, porque prueba las 24
+   combinaciones de sistema y preferencias y exige que cada una caiga en una
+   de las cuatro paletas. :where() no suma especificidad, asi que entre
+   estos bloques manda el orden: oscuro, despues mas contraste, despues las
+   dos cosas juntas.
+
+   Lo que fuerza el tema oscuro va dentro de @media screen: en papel no se
+   imprimen los fondos, y un tema oscuro forzado saldria en letra clara
+   sobre hoja blanca. */
+:root[data-tema="claro"] { color-scheme: light; }
+@media screen {
+  :root[data-tema="oscuro"] { color-scheme: dark; }
+}
+
+/* Oscuro: del sistema, salvo que la persona haya elegido el claro... */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-tema="claro"])) {
+    --bg: #0B0F11;
+    --surface: #151C1F;
+    --text: #E9EFF1;
+    --text-muted: #AEBBC0;
+    --border: #2A3438;
+    --ink: #FFFFFF;
+    --brand: #8AD4E4;
+    --brand-strong: #8AD4E4;
+    --accent: #F0A868;
+    --focus: #FFFFFF;
+    --sobre-banda: #E9EFF1;
+    --sobre-marca: #0B0F11;
+  }
+}
+/* ...o elegido en /preferencias/. Copia identica del bloque anterior. */
+@media screen {
+  :root:where([data-tema="oscuro"]) {
+    --bg: #0B0F11;
+    --surface: #151C1F;
+    --text: #E9EFF1;
+    --text-muted: #AEBBC0;
+    --border: #2A3438;
+    --ink: #FFFFFF;
+    --brand: #8AD4E4;
+    --brand-strong: #8AD4E4;
+    --accent: #F0A868;
+    --focus: #FFFFFF;
+    --sobre-banda: #E9EFF1;
+    --sobre-marca: #0B0F11;
+  }
+}
+
+/* Quien pide mas contraste en el sistema operativo, o lo elige en
+   /preferencias/, recibe la version maxima de la marca, no la paleta
+   media. El sitio no ofrece "menos contraste": si el sistema pide mas,
+   siempre lo hay. */
+@media (prefers-contrast: more) {
+  :root {
+    --brand: #05333D;
+    --brand-strong: #05252C;
+    --accent: #7A3407;
+    --text-muted: #2B3236;
+    --border: #6B7A80;
+    --banda: #05252C;
+  }
+}
+:root:where([data-contraste="mas"]) {
+  --brand: #05333D;
+  --brand-strong: #05252C;
+  --accent: #7A3407;
+  --text-muted: #2B3236;
+  --border: #6B7A80;
+  --banda: #05252C;
+}
+
+/* Oscuro con mas contraste. Cuatro copias identicas, una por cada forma de
+   llegar: las dos cosas del sistema; contraste del sistema y oscuro
+   elegido; oscuro del sistema y contraste elegido; las dos elegidas. */
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:where(:not([data-tema="claro"])) {
+    --brand: #BEE9F3;
+    --brand-strong: #BEE9F3;
+    --accent: #FFC894;
+    --text-muted: #D8E1E4;
+    --border: #8A989E;
+  }
+}
+@media screen and (prefers-contrast: more) {
+  :root:where([data-tema="oscuro"]) {
+    --brand: #BEE9F3;
+    --brand-strong: #BEE9F3;
+    --accent: #FFC894;
+    --text-muted: #D8E1E4;
+    --border: #8A989E;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root:where([data-contraste="mas"]:not([data-tema="claro"])) {
+    --brand: #BEE9F3;
+    --brand-strong: #BEE9F3;
+    --accent: #FFC894;
+    --text-muted: #D8E1E4;
+    --border: #8A989E;
+  }
+}
+@media screen {
+  :root:where([data-tema="oscuro"][data-contraste="mas"]) {
+    --brand: #BEE9F3;
+    --brand-strong: #BEE9F3;
+    --accent: #FFC894;
+    --text-muted: #D8E1E4;
+    --border: #8A989E;
+  }
+}
+
+/* Tamano del texto elegido en /preferencias/. Toda la escala esta en rem,
+   asi que agrandar la raiz agranda todo junto: letra, espacios, botones y
+   el ancho de linea. Se multiplica con el zoom del navegador y con el
+   tamano de letra que la persona ya tenga configurado. */
+:root[data-texto="grande"] { font-size: 112.5%; }
+:root[data-texto="muy-grande"] { font-size: 125%; }
+
+/* Escala de grises elegida en /preferencias/. Va en <html> y no en <body>:
+   un filtro en <body> haria que "Volver arriba" deje de flotar, y en la
+   raiz no. En papel no se aplica, y con los colores forzados del sistema
+   tampoco, porque ahi la paleta ya la elige la persona en Windows. */
+@media screen {
+  :root[data-grises="si"] { filter: grayscale(1); }
+}
+@media (forced-colors: active) {
+  :root[data-grises="si"] { filter: none; }
+}
+
+* { box-sizing: border-box; }
+
+img { max-width: 100%; height: auto; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+::selection {
+  background: var(--brand-strong);
+  color: var(--sobre-marca);
+}
+
+/* El color nunca es el unico indicador: los enlaces de contenido van
+   subrayados siempre (WCAG 1.4.1). El azul petroleo agrega jerarquia,
+   no la reemplaza. */
+a {
+  color: var(--brand);
+  text-underline-offset: 0.15em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+/* Foco en dos tonos: el contorno de 3px en el color de foco y, en el hueco
+   de 3px entre el contorno y el elemento, un anillo del color del fondo.
+   Sobre el fondo de la pagina el anillo no se ve y queda el contorno solo.
+   Sobre la banda petroleo, donde el contorno oscuro se perderia, el anillo
+   claro lo separa: uno de los dos tonos contrasta siempre con lo que tenga
+   alrededor. En contraste forzado el navegador quita la sombra y el
+   contorno pasa a Highlight (al final de este archivo). */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--bg);
+  border-radius: 2px;
+}
+
+/* Titulos en Jost semibold. El tamano va explicito en cada nivel: sin
+   esto, el navegador achica un h1 que este dentro de <section> o <article>,
+   y cada navegador lo hace distinto. */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 { font-size: var(--step-3); line-height: 1.15; }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+h4 { font-size: var(--step-0); }
+
+@media (min-width: 48rem) {
+  h1 { font-size: var(--step-4); }
+  h2 { font-size: var(--step-3); }
+}
+
+/* Contenedor de cada franja: 75rem (1200 px con la letra por defecto) de
+   maximo. Adentro, el texto corrido sigue limitado por --medida. */
+.wrap { max-width: 75rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Contenido principal */
+main { padding: 3rem 0 4rem; }
+/* Largo de linea: unos 67 caracteres de promedio, y ningun parrafo pasa de
+   80 de promedio (WCAG 1.4.8, AAA, medido como pide la tecnica C20). Medido
+   en las 23 paginas con Atkinson cargada: promedio por parrafo de 76 como
+   mucho, y alguna linea suelta en ingles llega a 85 contando espacios.
+   Va en em y no en rem para que cada texto se mida con su propio tamano de
+   letra, y no en ch: en Atkinson el cero es mucho mas ancho que la letra
+   promedio, y 65ch darian mas de 85 caracteres de promedio. */
+main { --medida: 34em; }
+main .lede { color: var(--text-muted); font-size: var(--step-1); line-height: 1.5; max-width: var(--medida); }
+main .prose { max-width: var(--medida); }
+main p, main li { max-width: var(--medida); }
+
+/* Letra chica: el escalon --step--1 en vez del "smaller" del navegador. El
+   parrafo que es todo letra chica (los avisos legales de normativa) se mide
+   con ese tamano y no con el del parrafo, o le entrarian 90 caracteres:
+   16/18 es la proporcion entre --step--1 y --step-0. */
+small { font-size: var(--step--1); }
+main p:has(> small:only-child) { max-width: calc(var(--medida) * 16 / 18); }
+/* Separacion entre parrafos en em, para que crezca con la letra que elija
+   cada persona y no quede apretada al ampliar. */
+main .prose p { margin: 0 0 1.5em; }
+
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  margin: 1.2rem 0 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Foco no tapado (WCAG 2.4.11 y 2.4.12). Cuando el tabulador llega a algo
+   que estaba fuera de la ventana, el navegador lo desplaza justo hasta el
+   borde y el contorno de foco (3px, mas 3px de separacion) queda cortado.
+   Este margen deja aire arriba y abajo. Sirve tambien para los enlaces a un
+   #ancla: el titulo no queda pegado al borde de arriba. Abajo el margen es
+   mayor porque ahi flota "Volver arriba" (componentes.css): asi lo que
+   recibe el foco nunca queda debajo del boton. */
+html { scroll-padding-block: 1.5rem 5.25rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Formularios: los controles por defecto venian en 13px, de ancho fijo y
+   se quedaban en blanco en modo oscuro, asi que se estilan explicitamente. */
+form p { margin: 0 0 1.2rem; }
+
+label {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  font: inherit;
+  width: 100%;
+  max-width: 32rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--text-muted);
+  border-radius: 6px;
+}
+textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus { border-color: var(--brand); }
+
+/* Casilla de autorizacion: control nativo, coloreado con accent-color
+   para que siga siendo el checkbox del sistema y no un dibujo propio. De
+   24 px como minimo (WCAG 2.5.8) aunque la etiqueta tambien la marque: no
+   todo el mundo sabe que se puede hacer clic en el texto, y con un puntero
+   de cabeza un cuadrado de 18 px es dificil de acertar. */
+input[type="checkbox"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--brand);
+}
+
+/* Trampa antispam de Web3Forms. Va con display:none y no con un
+   desplazamiento fuera de pantalla: asi queda tambien fuera del arbol de
+   accesibilidad y NVDA no lo anuncia. Es una clase y no un estilo en linea
+   para que la politica de seguridad de contenido pueda prohibir el
+   style="" del marcado entero. */
+.hp { display: none; }
+
+/* Pantallas angostas: menos margen a los costados y menos aire arriba. */
+@media (max-width: 40rem) {
+  .wrap { padding: 0 1rem; }
+  main { padding: 2rem 0 3rem; }
+}
+
+/* Modo de contraste forzado de Windows, el que usa bastante gente junto con
+   NVDA. Ahi el sistema reemplaza la paleta entera: lo unico que hay que
+   garantizar es que nada quede sin borde ni sin indicador de foco. Los
+   bordes de cada componente estan en componentes.css. */
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}

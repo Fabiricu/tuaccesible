@@ -1,0 +1,35 @@
+{
+  "name": "tuaccesible",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Sitio de tuaccesible.com: componentes React convertidos en HTML estático con Vite",
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "dev": "node scripts/desarrollo.js",
+    "serve": "node scripts/desarrollo.js",
+    "build": "node scripts/construir.js",
+    "preview": "http-server dist -p 8080",
+    "test": "node --test",
+    "backend:simulado": "node tools/backend-simulado.js",
+    "verificar:contraste": "node tools/verificar-contraste.js",
+    "generar:og": "node tools/generar-og.js"
+  },
+  "dependencies": {
+    "lucide-react": "1.61.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.0",
+    "@fontsource-variable/jost": "5.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "http-server": "^14.1.1",
+    "pa11y-ci": "^5.0.0",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.5",
+    "wait-on": "^9.5.1"
+  }
+}

@@ -1,0 +1,52 @@
+import { FormularioWeb3Forms } from "../componentes/formularios/FormularioWeb3Forms.jsx";
+import { ProteccionDeDatos } from "../componentes/formularios/ProteccionDeDatos.jsx";
+import { Boton } from "../componentes/Boton.jsx";
+import { Campo } from "../componentes/Campo.jsx";
+import { EnlaceCorreo } from "../componentes/EnlaceCorreo.jsx";
+
+export const pagina = {
+  idioma: "es",
+  titulo: "Contacto",
+  descripcion: "Escríbeme por correo o completa el formulario.",
+  rutaAlternativa: "/en/contact-us/",
+};
+
+export default function Contacto() {
+  return (
+    <>
+      <div className="contacto">
+        <div className="contacto__intro">
+          <h1>Contacto</h1>
+          <p>Escríbeme a <EnlaceCorreo />.</p>
+        </div>
+        <FormularioWeb3Forms idioma="es" asunto="Nueva consulta desde tuaccesible.com" confirmacion="/gracias/">
+          <Campo etiqueta="Nombre (obligatorio)">
+            <input type="text" id="name" name="name" autoComplete="name" required />
+          </Campo>
+          <Campo etiqueta="Correo (obligatorio)">
+            <input type="email" id="email" name="email" autoComplete="email" required />
+          </Campo>
+          <Campo etiqueta="Servicio de interés">
+            <select id="service" name="service">
+              <option value="No lo sé">No lo sé, ayúdame a elegir</option>
+              <option value="Auditoría exprés">Auditoría exprés</option>
+              <option value="Auditoría de sitio">Auditoría de sitio</option>
+              <option value="Servicio integral">Servicio integral</option>
+              <option value="Taller corporativo">Taller corporativo</option>
+              <option value="Otra consulta">Otra consulta</option>
+            </select>
+          </Campo>
+          <Campo etiqueta="Mensaje (obligatorio)">
+            <textarea id="message" name="message" rows={6} required></textarea>
+          </Campo>
+          <ProteccionDeDatos>
+            <h2>Protección de datos</h2>
+            <p>tuaccesible utiliza tu nombre, tu correo y tu mensaje solo para responderte, y los conserva únicamente mientras dure la conversación.</p>
+            <p>El formulario lo procesa Web3Forms, un proveedor con servidores en Estados Unidos, y el mensaje llega a mi buzón. Puedes pedir acceso, rectificación o supresión escribiendo a <EnlaceCorreo />. El detalle completo está en la <a href="/privacidad/">política de privacidad</a>.</p>
+          </ProteccionDeDatos>
+          <Boton tipo="submit">Enviar</Boton>
+        </FormularioWeb3Forms>
+      </div>
+    </>
+  );
+}

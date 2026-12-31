@@ -1,0 +1,84 @@
+/* =========================================================================
+   tuaccesible.com: entrada de los estilos
+
+   Este es el archivo que compila Vite, con el plugin de Tailwind, y que
+   enlazan todas las paginas. Junta dos cosas:
+
+     - global.css: la hoja de estilos de siempre, con los colores, el
+       alto contraste y todo lo que ya tenia el sitio.
+     - Las clases de Tailwind (p-4, grid, md:flex...) que aparezcan escritas
+       en los componentes de src/, incluidas las islas. Solo se genera CSS
+       para las clases que de verdad se usan.
+
+   Capas, de menor a mayor prioridad: theme, base, components, utilities.
+   global.css va en base, asi una clase de Tailwind escrita en un componente
+   le gana sin pelear por especificidad. Dentro de base, global.css sigue
+   comportandose igual que antes.
+
+   No se carga preflight, el reinicio de estilos de Tailwind: cambiaria
+   margenes, titulos y listas en todas las paginas. Lo que hace falta de el
+   (box-sizing, imagenes fluidas) ya esta en global.css.
+   ========================================================================= */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+
+/* Fuentes: Jost para los titulos (la del logotipo) y Atkinson Hyperlegible
+   Next para el texto. Salen de los paquetes de Fontsource, y Vite copia los
+   .woff2 a dist/assets/ con el resto: se sirven desde este mismo dominio y
+   no desde Google Fonts ni otro servidor ajeno, asi que ninguna visita le
+   avisa a un tercero y la politica de seguridad sigue en font-src 'self'.
+   Cada paquete trae un archivo por grupo de caracteres (latino, latino
+   extendido, cirilico) y el navegador baja solo el que la pagina usa: en
+   este sitio, el latino. La cursiva solo es de Atkinson, porque el unico
+   texto en cursiva del sitio esta en parrafos; un titulo en cursiva saldria
+   inclinado por el navegador. */
+@import "@fontsource-variable/jost/wght.css" layer(base);
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css" layer(base);
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css" layer(base);
+
+@import "./global.css" layer(base);
+
+/* El estilo de cada componente de src/componentes/ (botones, tarjetas,
+   cabecera, campos...). En "components": le gana a global.css y pierde
+   contra una clase de Tailwind escrita en la pagina. */
+@import "./componentes.css" layer(components);
+
+/* source("../"): Tailwind busca clases solo en src/. Sin esto miraria
+   tambien README, docs/ y las demas carpetas del proyecto, y generaria CSS
+   para palabras sueltas de esos textos. */
+@import "tailwindcss/utilities.css" layer(utilities) source("../");
+
+/* Colores: solo los de la marca. Se borra la paleta de Tailwind (red-500,
+   slate-200...) para que ninguna clase pueda usar un color que no paso por
+   tools/verificar-contraste.js. Cada color apunta a su variable de
+   global.css, asi que el modo oscuro y el alto contraste del sistema
+   siguen saliendo de un solo lugar.
+   Uso: text-brand, bg-surface, border-border, text-text-muted. */
+/* Paso entre paginas: al seguir un enlace a otra pagina de este mismo sitio,
+   la vieja se funde en la nueva en un cuarto de segundo, en vez del parpadeo
+   en blanco. Es la transicion de vistas del navegador, sin JavaScript: no
+   toca el HTML ni lo que lee NVDA, y el foco arranca al principio de la
+   pagina nueva como siempre. Quien pidio menos movimiento en el sistema no
+   la recibe, y un navegador que no la conoce (Firefox, por ahora) ignora la
+   regla y cambia de pagina como antes.
+   Va aca y fuera de las capas a proposito: es un ajuste del documento y no
+   el estilo de un elemento. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-accent: var(--accent);
+  --color-focus: var(--focus);
+}
