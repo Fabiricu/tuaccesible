@@ -1,0 +1,23 @@
+{
+  "name": "tuaccesible-backend",
+  "version": "1.0.0",
+  "description": "API Backend para TuAccesible - Servicio de testing de accesibilidad web en espanol",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node src/db/migrate.js"
+  },
+  "keywords": ["accessibility", "wcag", "express", "postgresql", "ollama"],
+  "author": "Fafa & Pia",
+  "license": "MIT",
+  "dependencies": {
+    "@axe-core/playwright": "^4.8.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.2.0",
+    "pg": "^8.11.5",
+    "playwright": "^1.42.1"
+  }
+}
